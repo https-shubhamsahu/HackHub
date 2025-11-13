@@ -1,0 +1,474 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile in the TeamUp.AI application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name."
+        },
+        "college": {
+          "type": "string",
+          "description": "Name of the college the user attends."
+        },
+        "branch": {
+          "type": "string",
+          "description": "User's branch of study (e.g., Computer Science, Electrical Engineering)."
+        },
+        "year": {
+          "type": "number",
+          "description": "User's year of study (e.g., 1, 2, 3, 4)."
+        },
+        "skills": {
+          "type": "array",
+          "description": "Array of skills the user possesses.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interests": {
+          "type": "array",
+          "description": "Array of interests the user has.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "role": {
+          "type": "string",
+          "description": "User's role or area of expertise (e.g., coder, designer, idea, speaker)."
+        },
+        "motivation": {
+          "type": "string",
+          "description": "User's primary motivation for participating in hackathons (e.g., learning, winning, exploring)."
+        },
+        "profilePictureURL": {
+          "type": "string",
+          "description": "URL of the user's profile picture.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "college",
+        "branch",
+        "year",
+        "skills",
+        "interests",
+        "role",
+        "motivation",
+        "profilePictureURL"
+      ]
+    },
+    "Competition": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Competition",
+      "type": "object",
+      "description": "Represents a hackathon or competition.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Competition entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the competition."
+        },
+        "domain": {
+          "type": "string",
+          "description": "Domain or category of the competition (e.g., AI, Web, IoT)."
+        },
+        "deadline": {
+          "type": "string",
+          "description": "Deadline for registration or submission.",
+          "format": "date-time"
+        },
+        "registrationLink": {
+          "type": "string",
+          "description": "URL for registration to the competition.",
+          "format": "uri"
+        },
+        "teamSize": {
+          "type": "string",
+          "description": "Team size limit."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Brief summary of the competition."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "domain",
+        "deadline",
+        "registrationLink",
+        "teamSize",
+        "summary"
+      ]
+    },
+    "HackathonPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "HackathonPost",
+      "type": "object",
+      "description": "Represents a user-posted project or idea for a hackathon.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the HackathonPost entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the project or idea."
+        },
+        "domain": {
+          "type": "string",
+          "description": "Domain or category of the project (e.g., AI, Web, IoT)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Brief summary of the project."
+        },
+        "deadline": {
+          "type": "string",
+          "description": "Deadline for joining or finishing the project.",
+          "format": "date-time"
+        },
+        "registrationLink": {
+          "type": "string",
+          "description": "URL for more info or registration.",
+          "format": "uri"
+        },
+        "teamSize": {
+          "type": "string",
+          "description": "Desired team size."
+        },
+        "upvotes": {
+          "type": "number",
+          "description": "Number of upvotes for the post."
+        },
+        "downvotes": {
+          "type": "number",
+          "description": "Number of downvotes for the post."
+        },
+        "interestedUserIds": {
+          "type": "array",
+          "description": "Array of user IDs who are interested in joining.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authorId": {
+          "type": "string",
+          "description": "The ID of the user who created the post."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "domain",
+        "summary",
+        "deadline",
+        "registrationLink",
+        "teamSize",
+        "upvotes",
+        "downvotes",
+        "interestedUserIds",
+        "authorId"
+      ]
+    },
+    "Match": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Match",
+      "type": "object",
+      "description": "Represents a match between two users.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Match entity."
+        },
+        "userA_id": {
+          "type": "string",
+          "description": "Reference to UserProfile A. (Relationship: UserProfile 1:N Match)"
+        },
+        "userB_id": {
+          "type": "string",
+          "description": "Reference to UserProfile B. (Relationship: UserProfile 1:N Match)"
+        },
+        "matchScore": {
+          "type": "number",
+          "description": "The score indicating how well the two users match."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the match (e.g., pending, connected)."
+        }
+      },
+      "required": [
+        "id",
+        "userA_id",
+        "userB_id",
+        "matchScore",
+        "status"
+      ]
+    },
+    "Event": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Event",
+      "type": "object",
+      "description": "Represents a workshop, webinar, or community event.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Event entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the event."
+        },
+        "host": {
+          "type": "string",
+          "description": "Name of the host or organizer."
+        },
+        "dateTime": {
+          "type": "string",
+          "description": "Date and time of the event.",
+          "format": "date-time"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["Online", "Offline"],
+          "description": "Mode of the event (Online or Offline)."
+        },
+        "domain": {
+          "type": "string",
+          "description": "Domain or category of the event."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short description of the event."
+        },
+        "registrationLink": {
+          "type": "string",
+          "description": "URL for event registration.",
+          "format": "uri"
+        },
+        "attendeeIds": {
+          "type": "array",
+          "description": "Array of user IDs who are attending the event.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authorId": {
+          "type": "string",
+          "description": "The ID of the user who created the event."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "host",
+        "dateTime",
+        "mode",
+        "domain",
+        "description",
+        "registrationLink",
+        "attendeeIds",
+        "authorId"
+      ]
+    },
+    "ChatMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChatMessage",
+      "type": "object",
+      "description": "Represents a single message in a chat.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ChatMessage entity."
+        },
+        "text": {
+          "type": "string",
+          "description": "The content of the message."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "The ID of the user who sent the message."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The time the message was sent.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "senderId",
+        "timestamp"
+      ]
+    },
+    "TeammateSearch": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TeammateSearch",
+      "type": "object",
+      "description": "Represents a user's submission to the AI Teammate Finder.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TeammateSearch entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "ID of the user who performed the search."
+        },
+        "searchData": {
+          "type": "object",
+          "description": "The data submitted by the user.",
+          "properties": {
+            "name": { "type": "string" },
+            "college": { "type": "string" },
+            "branch": { "type": "string" },
+            "year": { "type": "number" },
+            "skills": { "type": "array", "items": { "type": "string" } },
+            "interests": { "type": "array", "items": { "type": "string" } },
+            "role": { "type": "string" },
+            "motivation": { "type": "string" }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The time the search was made.",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "searchData", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information. Path-based ownership for simple security rules.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/competitions/{competitionId}",
+        "definition": {
+          "entityName": "Competition",
+          "schema": {
+            "$ref": "#/backend/entities/Competition"
+          },
+          "description": "Stores competition data. Enables listing and filtering of competitions.",
+          "params": [
+            {
+              "name": "competitionId",
+              "description": "The unique identifier of the competition."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/matches/{matchId}",
+        "definition": {
+          "entityName": "Match",
+          "schema": {
+            "$ref": "#/backend/entities/Match"
+          },
+          "description": "Stores match data between two users.",
+          "params": [
+            {
+              "name": "matchId",
+              "description": "The unique identifier of the match."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/hackathonPosts/{postId}",
+        "definition": {
+          "entityName": "HackathonPost",
+          "schema": {
+            "$ref": "#/backend/entities/HackathonPost"
+          },
+          "description": "Stores user-generated hackathon project posts.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier of the post."
+            }
+          ]
+        }
+      },
+       {
+        "path": "/events/{eventId}",
+        "definition": {
+          "entityName": "Event",
+          "schema": {
+            "$ref": "#/backend/entities/Event"
+          },
+          "description": "Stores event and workshop data.",
+          "params": [
+            {
+              "name": "eventId",
+              "description": "The unique identifier of the event."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/chats/{chatId}/messages/{messageId}",
+        "definition": {
+          "entityName": "ChatMessage",
+          "schema": {
+            "$ref": "#/backend/entities/ChatMessage"
+          },
+          "description": "Stores messages for a specific chat channel. The chatId can represent a global chat, a group chat, or a direct message between two users.",
+          "params": [
+            {
+              "name": "chatId",
+              "description": "The unique identifier for the chat channel."
+            },
+            {
+              "name": "messageId",
+              "description": "The unique identifier for the message."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/teammateSearches/{searchId}",
+        "definition": {
+          "entityName": "TeammateSearch",
+          "schema": { "$ref": "#/backend/entities/TeammateSearch" },
+          "description": "Stores submissions from the AI Teammate Finder form."
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support the TeamUp.AI application, focusing on user profiles, competitions, and teammate matching. It prioritizes authorization independence, clarity, and scalability. User profiles are stored under `/users/{userId}`. Competitions are stored in a flat `/competitions` collection, suitable for listing and filtering. Matches between users are stored in `/matches/{matchId}`. A new `/hackathonPosts` collection is added to store user-generated content, allowing for a dynamic feed of projects. The chat feature is supported by a `/chats/{chatId}/messages/{messageId}` structure, which is flexible enough for both global and private chats. A new `/teammateSearches` collection is added to store user submissions from the AI Teammate Finder, allowing for analysis and future improvements to the matching algorithm.\n\n**Authorization Independence:**\n\n*   **User Profiles:** User profile data is stored under `/users/{userId}`, providing path-based ownership. Security rules can easily verify that the requesting user's UID matches the `{userId}` path parameter.\n*   **Competitions:** The `/competitions` collection does not require complex authorization. Anyone should be able to view the list of competitions. Administrative privileges to create/edit/delete can be handled via a separate `/roles_admin/{userId}` document check.\n*   **Hackathon Posts:** The `/hackathonPosts` collection allows any signed-in user to create a post. Updates and deletes should be restricted to the post's author. Reads are public.\n*   **Matches:** Matches are stored in `/matches/{matchId}`. To control read access to match data, security rules should verify `request.auth.uid` is either `resource.data.userA_id` or `resource.data.userB_id`. Write access should be restricted to only allow creation of new matches.\n*   **Chat Messages:** The `/chats/{chatId}/messages` collection allows any authenticated user to create a message, but read access is restricted based on the chat type. For private chats, the `chatId` contains the UIDs of the two participants, and rules can enforce that only those two users can read the messages. For public chats, all authenticated users can read.\n*   **Teammate Searches:** The `/teammateSearches` collection is write-only for authenticated users, storing their own search queries. Only the user who created the search can read their own past searches.\n\n**QAPs Support:**\n\n*   **List Competitions:** The flat `/competitions` collection enables efficient `list` operations. Filtering can be done directly in the query, without needing to load and filter documents client-side.\n*   **List Hackathon Posts:** The `/hackathonPosts` collection allows for efficient listing and real-time updates for the feed.\n*   **List User Profiles:** Listing user profiles is supported via the `/users` collection group. In a real-world scenario, listing all user profiles can be quite performance-intensive if the number of users grows large. A possible solution is to introduce an index for skills and interest and limit the number of user profiles that can be returned.\n*   **List Chat Messages:** Subscribing to a chat channel is an efficient `list` operation on a sub-collection, which is highly scalable."
+  }
+}

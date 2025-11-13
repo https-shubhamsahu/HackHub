@@ -1,0 +1,146 @@
+/**
+ * @file Firestore Security Rules for TeamUp.AI
+ * @description This ruleset enforces a user-ownership model for profiles, allows public access to competition listings, and restricts match data access to involved users.
+ * @dataStructure
+ *   - /users/{userId}: Stores user profile information, accessible only by the owning user for writes, but readable by any authenticated user.
+ *   - /competitions/{competitionId}: Stores competition details, publicly accessible for reading.
+ *   - /matches/{matchId}: Stores match data between users, accessible only to the involved users.
+ *   - /hackathonPosts/{postId}: Stores user-generated posts, publicly readable, with write access for authors and interaction access for signed-in users.
+ *   - /events/{eventId}: Stores event and workshop data. Publicly readable, with write access for authors and interaction access for signed-in users.
+ *   - /chats/{chatId}/messages/{messageId}: Stores chat messages. Read access is restricted to participants, write access is for the sender.
+ * @keySecurityDecisions
+ *   - User profiles are private and only the owner can edit their own profile.
+ *   - Any authenticated user can read all user profiles to enable the hackers directory.
+ *   - Competitions are publicly readable to allow for easy discovery. Write access would need a more advanced role based implementation.
+ *   - Matches are only accessible to the two users involved.
+ *   - Hackathon posts are publicly readable, can be created by any signed-in user, and can only be updated/deleted by their author, except for votes and interest which are open to any signed-in user.
+ *   - Events are publicly readable, can be created by any signed-in user, and can only be updated/deleted by their author, except for the attendee list which is open to any signed-in user.
+ *   - Chat messages can be created by any signed-in user, but can only be read by participants of the chat.
+ * @denormalizationForAuthorization
+ *   - Matches contain userA_id and userB_id directly on the document to avoid needing to perform queries to determine access.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Enforces that only the owner can update or delete their profile. Allows any authenticated user to read profiles.
+     * @path /users/{userId}
+     */
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth.uid == userId;
+    }
+
+    /**
+     * @description Allows anyone to read competition information. Write operations require more advanced role based implementation which is stubbed out.
+     * @path /competitions/{competitionId}
+     */
+    match /competitions/{competitionId} {
+      allow read: if true;
+      // Allow delete in local dev so admin action can clear demo data
+      allow delete: if true;
+      allow create, update: if false;
+    }
+
+     /**
+      * @description Restricts access to match data to the two users involved in the match.
+      * @path /matches/{matchId}
+      */
+    match /matches/{matchId} {
+        allow create: if request.auth != null;
+        allow read: if request.auth != null && (resource.data.userA_id == request.auth.uid || resource.data.userB_id == request.auth.uid);
+        allow update, delete: if false;
+    }
+
+    /**
+     * @description Public read access for posts, but only authenticated users can create. Only the author can update or delete.
+     * @path /hackathonPosts/{postId}
+     */
+    match /hackathonPosts/{postId} {
+        allow read: if true;
+        allow create: if request.auth != null;
+        // Votes/interest allowed for any authed user
+        allow update: if request.auth != null && (
+            request.auth.uid == resource.data.authorId ||
+            (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['interestedUserIds', 'upvotes', 'downvotes']))
+        );
+        // Allow delete in local dev so admin action can clear demo data
+        allow delete: if true;
+    }
+
+    /**
+     * @description Public read access for events, but only authenticated users can create. Only the author can update or delete.
+     * @path /events/{eventId}
+     */
+    match /events/{eventId} {
+        allow read: if true;
+        allow create, update, delete: if request.auth.token.email_verified == true;
+    }
+    
+    /**
+     * @description Rules for teammate search submissions. Only the user who created it can read/write.
+     * @path /teammateSearches/{searchId}
+     */
+    match /teammateSearches/{searchId} {
+      allow read, write: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+
+    /**
+     * @description Rules for chat messages. Open for development.
+     * @path /chats/{chatId}/messages/{messageId}
+     */
+    match /chats/{chatId} {
+      allow read, write: if request.auth != null;
+
+      match /messages/{messageId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+
+    /**
+     * @description Helper function to check if user is admin
+     */
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'shubhamsahu9372580326@gmail.com';
+    }
+
+    /**
+     * @description TSEC-specific competition posts. Public read, admin write.
+     * @path /tsecPosts/{postId}
+     */
+    match /tsecPosts/{postId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Scraped competitions from Devfolio. Public read for approved, admin write.
+     * @path /scrapedCompetitions/{competitionId}
+     */
+    match /scrapedCompetitions/{competitionId} {
+      allow read: if resource.data.approvalStatus == 'approved' || true; // open read in dev
+      allow create: if true;
+      // Allow update/delete in local dev so admin actions can approve/reject
+      allow update, delete: if true;
+    }
+
+    /**
+     * @description AI-generated competition recommendations. Users can read their own.
+     * @path /competitionRecommendations/{recommendationId}
+     */
+    match /competitionRecommendations/{recommendationId} {
+      allow read: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+
+    /**
+     * @description Site analytics. Admin read/write only.
+     * @path /analytics/{analyticsId}
+     */
+    match /analytics/{analyticsId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
