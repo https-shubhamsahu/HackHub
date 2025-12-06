@@ -1,6 +1,7 @@
+"use client";
+
 import { CompetitionList } from "./components/competition-list";
 import { competitions } from "@/lib/data";
-import { AICompetitionList } from "./components/ai-competition-list";
 
 export default function CompetitionsPage() {
   return (
@@ -13,7 +14,6 @@ export default function CompetitionsPage() {
           Browse through a curated list of hackathons and competitions. Filter by your interests and find the perfect event to participate in.
         </p>
       </div>
-      <AICompetitionList />
       <CompetitionList competitions={competitions} />
     </div>
   );

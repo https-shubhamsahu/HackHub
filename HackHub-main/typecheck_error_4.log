@@ -1,0 +1,6 @@
+
+> nextn@0.1.0 typecheck
+> tsc --noEmit
+
+src/app/teammates/actions.ts(78,7): error TS2322: Type 'FieldValue' is not assignable to type 'Date | Timestamp'.
+  Type 'FieldValue' is missing the following properties from type 'Timestamp': seconds, nanoseconds, toDate, toMillis, toJSON

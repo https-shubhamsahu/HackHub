@@ -3,7 +3,7 @@
 import { findTeammatesWithGemini } from '@/lib/gemini-ai';
 import type { TeammateSuggestion, TeammateSearch } from '@/lib/types';
 import { z } from 'zod';
-import { getFirestore, collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { getFirestore, collection, addDoc, Timestamp } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { initializeFirebase } from '@/firebase/index';
 
@@ -28,8 +28,8 @@ export type TeammateFinderState = {
 // This function cannot be a 'use client' one, so we need to initialize firebase admin here
 // This is a temporary solution until a proper backend setup is in place.
 const getApp = () => {
-    const { firebaseApp } = initializeFirebase();
-    return firebaseApp;
+  const { firebaseApp } = initializeFirebase();
+  return firebaseApp;
 }
 
 export async function findTeammates(
@@ -39,7 +39,7 @@ export async function findTeammates(
   // Parse skills and interests from comma-separated string
   const skillsStr = formData.get('skills') as string;
   const interestsStr = formData.get('interests') as string;
-  
+
   const validatedFields = TeammateFinderSchema.safeParse({
     name: formData.get('name'),
     college: formData.get('college'),
@@ -65,23 +65,23 @@ export async function findTeammates(
     const app = getApp();
     const auth = getAuth(app);
     const currentUser = auth.currentUser;
-    
-    if (currentUser) {
-        const db = getFirestore(app);
-        const searchCollection = collection(db, 'teammateSearches');
-        const newSearch: Omit<TeammateSearch, 'id'> = {
-            userId: currentUser.uid,
-            searchData: input,
-            createdAt: serverTimestamp(),
-        }
-        await addDoc(searchCollection, newSearch);
-    } else {
-        console.warn("User not logged in, teammate search not saved.");
+
+    const db = getFirestore(app);
+    const searchCollection = collection(db, 'teammateSearches');
+
+    // Since auth is bypassed, we use a placeholder or anonymous ID if currentUser is missing
+    const userId = currentUser?.uid || `anon_${Date.now()}`;
+
+    const newSearch: Omit<TeammateSearch, 'id'> = {
+      userId: userId,
+      searchData: input,
+      createdAt: Timestamp.now(),
     }
+    await addDoc(searchCollection, newSearch);
 
   } catch (error) {
-      console.error("Error saving teammate search:", error);
-      // We don't want to block the user from getting suggestions if saving fails
+    console.error("Error saving teammate search:", error);
+    // We don't want to block the user from getting suggestions if saving fails
   }
 
   try {

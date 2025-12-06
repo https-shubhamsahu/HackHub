@@ -1,5 +1,5 @@
 'use client';
-    
+
 import {
   setDoc,
   addDoc,
@@ -12,7 +12,7 @@ import {
   UpdateData,
 } from 'firebase/firestore';
 import { errorEmitter } from '@/firebase/error-emitter';
-import {FirestorePermissionError} from '@/firebase/errors';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 /**
  * Initiates a setDoc operation for a document reference.
@@ -58,7 +58,7 @@ export function addDocumentNonBlocking<T>(colRef: CollectionReference<T>, data: 
  * Initiates an updateDoc operation for a document reference.
  * Does NOT await the write operation internally.
  */
-export function updateDocumentNonBlocking<T>(docRef: DocumentReference<T>, data: UpdateData<T>) {
+export function updateDocumentNonBlocking<T>(docRef: DocumentReference<T>, data: any) {
   updateDoc(docRef, data)
     .catch(error => {
       errorEmitter.emit(

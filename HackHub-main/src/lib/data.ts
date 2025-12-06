@@ -106,7 +106,7 @@ export const userProfiles: UserProfile[] = [
     motivation: 'learning',
     profilePictureURL: 'https://picsum.photos/seed/user4/200/200',
   },
-   {
+  {
     id: 'user5',
     name: 'Ken Adams',
     college: 'Harvard',
@@ -125,6 +125,7 @@ export const hackathonPosts: HackathonPost[] = competitions.map((comp, index) =>
   upvotes: Math.floor(Math.random() * 200),
   downvotes: Math.floor(Math.random() * 30),
   interestedUserIds: userProfiles.slice(0, Math.floor(Math.random() * 5) + 1).map(u => u.id),
+  authorId: 'admin',
 }));
 
 

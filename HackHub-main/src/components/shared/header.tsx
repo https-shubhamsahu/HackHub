@@ -3,22 +3,8 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Menu, User, MessageSquare, Sparkles, Shield } from 'lucide-react';
+import { Menu, Sparkles } from 'lucide-react';
 import { Logo } from '@/components/icons/logo';
-import { useAuth, useUser } from '@/firebase';
-import { signOut } from 'firebase/auth';
-import { useRouter } from 'next/navigation';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { isAdmin } from '@/lib/admin';
 
 const navLinks = [
   { href: '/competitions', label: 'Competitions' },
@@ -29,30 +15,8 @@ const navLinks = [
 ];
 
 export function Header() {
-  const { user, isUserLoading } = useUser();
-  const auth = useAuth();
-  const router = useRouter();
-
-  const handleSignOut = async () => {
-    try {
-      await signOut(auth);
-      router.push('/');
-    } catch (error) {
-      console.error("Error signing out: ", error);
-    }
-  };
-
-  const UserAvatar = () => (
-    <Avatar className="h-9 w-9">
-      <AvatarImage src={user?.photoURL || PlaceHolderImages.find(p => p.id === 'user1')?.imageUrl} data-ai-hint="person avatar" />
-      <AvatarFallback>
-        <User />
-      </AvatarFallback>
-    </Avatar>
-  );
-
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background text-primary-foreground">
+    <header className="sticky top-0 z-50 w-full border-b border-zinc-500/20 bg-black/20 backdrop-blur-[0.5px] text-primary-foreground">
       <div className="container flex h-16 max-w-screen-2xl items-center">
         {/* Desktop Nav */}
         <div className="mr-auto hidden md:flex items-center">
@@ -66,11 +30,10 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`font-medium transition-all hover:text-primary hover:drop-shadow-[0_0_5px_hsl(var(--primary))] ${
-                    link.highlight 
-                      ? 'text-primary flex items-center gap-1.5 bg-primary/10 px-3 py-1.5 rounded-full animate-pulse hover:animate-none'
-                      : 'text-foreground'
-                  }`}
+                  className={`font-medium transition-all hover:text-primary hover:drop-shadow-[0_0_5px_hsl(var(--primary))] ${link.highlight
+                    ? 'text-primary flex items-center gap-1.5 bg-primary/10 px-3 py-1.5 rounded-full animate-pulse hover:animate-none'
+                    : 'text-foreground'
+                    }`}
                 >
                   {Icon && <Icon className="w-4 h-4" />}
                   {link.label}
@@ -100,27 +63,14 @@ export function Header() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={`hover:text-primary flex items-center gap-2 ${
-                        link.highlight ? 'text-primary font-semibold' : 'text-foreground'
-                      }`}
+                      className={`hover:text-primary flex items-center gap-2 ${link.highlight ? 'text-primary font-semibold' : 'text-foreground'
+                        }`}
                     >
                       {Icon && <Icon className="w-5 h-5" />}
                       {link.label}
                     </Link>
                   );
                 })}
-                {user && (
-                    <Link href="/profile" className="hover:text-primary text-foreground">My Profile</Link>
-                )}
-                 {user && (
-                    <Link href="/chat" className="hover:text-primary text-foreground">My Chats</Link>
-                )}
-                 {user && isAdmin(user.email) && (
-                    <Link href="/admin" className="hover:text-primary text-primary font-semibold flex items-center gap-2">
-                      <Shield className="w-5 h-5" />
-                      Admin Dashboard
-                    </Link>
-                )}
               </nav>
             </SheetContent>
           </Sheet>
@@ -133,50 +83,11 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Right side */}
+        {/* Right side - Empty now */}
         <div className="flex items-center gap-4">
-          {isUserLoading ? (
-            <div className="h-9 w-9 rounded-full bg-muted animate-pulse" />
-          ) : user ? (
-             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full">
-                  <UserAvatar />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link href="/profile">Profile</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/chat">My Chats</Link>
-                </DropdownMenuItem>
-                {isAdmin(user?.email) && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild>
-                      <Link href="/admin" className="flex items-center gap-2">
-                        <Shield className="w-4 h-4" />
-                        Admin Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                  </>
-                )}
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleSignOut}>
-                  Sign Out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <Button asChild>
-              <Link href="/login">Login</Link>
-            </Button>
-          )}
         </div>
       </div>
     </header>
   );
 }
+

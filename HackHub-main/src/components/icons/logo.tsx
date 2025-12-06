@@ -13,10 +13,10 @@ export function Logo(props: React.HTMLAttributes<HTMLDivElement>) {
       />
       <div className="hidden sm:inline-block">
         <span className="font-headline text-2xl font-bold text-primary">
-          Hack
+          Tarmi
         </span>
         <span className="font-headline text-2xl font-bold text-foreground">
-          Hub
+          Te
         </span>
       </div>
     </div>

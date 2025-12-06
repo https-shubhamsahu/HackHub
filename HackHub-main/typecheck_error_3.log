@@ -1,0 +1,9 @@
+
+> nextn@0.1.0 typecheck
+> tsc --noEmit
+
+src/app/teammates/actions.ts(78,7): error TS2322: Type 'FieldValue' is not assignable to type 'Date | Timestamp'.
+  Type 'FieldValue' is missing the following properties from type 'Timestamp': seconds, nanoseconds, toDate, toMillis, toJSON
+src/app/tsec/page.tsx(9,41): error TS2305: Module '"./actions"' has no exported member 'TSECEvent'.
+src/app/tsec/page.tsx(154,45): error TS7006: Parameter 'prize' implicitly has an 'any' type.
+src/app/tsec/page.tsx(154,52): error TS7006: Parameter 'idx' implicitly has an 'any' type.

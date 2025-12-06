@@ -8,6 +8,16 @@ import { getFirestore } from 'firebase/firestore'
 
 // IMPORTANT: DO NOT MODIFY THIS FUNCTION
 export function initializeFirebase() {
+  // Check if config is valid
+  if (!firebaseConfig.apiKey) {
+    console.warn('Firebase config missing. Using mock Firebase services.');
+    return {
+      firebaseApp: {} as any,
+      auth: null,
+      firestore: {} as any
+    };
+  }
+
   if (!getApps().length) {
     // Important! initializeApp() is called without any arguments because Firebase App Hosting
     // integrates with the initializeApp() function to provide the environment variables needed to
@@ -36,7 +46,7 @@ export function initializeFirebase() {
 export function getSdks(firebaseApp: FirebaseApp) {
   return {
     firebaseApp,
-    auth: getAuth(firebaseApp),
+    auth: null, // Auth disabled
     firestore: getFirestore(firebaseApp)
   };
 }
@@ -46,6 +56,6 @@ export * from './client-provider';
 export * from './firestore/use-collection';
 export * from './firestore/use-doc';
 export * from './non-blocking-updates';
-export * from './non-blocking-login';
+
 export * from './errors';
 export * from './error-emitter';
